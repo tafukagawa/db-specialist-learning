@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホでも崩れないようにするための viewport 設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBスペシャリスト学習アプリ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>DBスペシャリスト学習アプリ</h1>
+    <p class="subtitle">社員マスタと部署マスタで SQL を学ぶ、小さな学習用アプリです。</p>
+  </header>
+
+  <main>
+    <!-- ================= 1. テーブル表示 ================= -->
+    <section id="tables-section">
+      <h2>1. テーブルの中身</h2>
+      <p>学習の題材になる2つのマスタです。SQLプレイグラウンドの実行結果と見比べてください。</p>
+
+      <h3>社員マスタ</h3>
+      <!-- 中身は app.js が SQLite から読み取って描画します -->
+      <div id="employee-table" class="table-wrap">読み込み中…</div>
+
+      <h3>部署マスタ</h3>
+      <div id="department-table" class="table-wrap">読み込み中…</div>
+      <p class="note">※ D40 経理部は「社員が1人もいない部署」です。LEFT JOIN や NOT EXISTS の例で活躍します。</p>
+    </section>
+
+    <!-- ================= 2. SQLプレイグラウンド ================= -->
+    <section id="playground-section">
+      <h2>2. SQLプレイグラウンド</h2>
+      <p>ブラウザの中で動く SQLite（sql.js）に対して、SQLを自由に実行できます。</p>
+
+      <h3>プリセットクエリ</h3>
+      <!-- ボタンは app.js がプリセット一覧から自動で作ります -->
+      <div id="preset-buttons" class="preset-buttons"></div>
+
+      <label for="sql-input">SQL文</label>
+      <textarea id="sql-input" rows="8" spellcheck="false">SELECT * FROM 社員マスタ;</textarea>
+
+      <div class="run-row">
+        <button id="run-button" type="button">実行する</button>
+        <span id="run-status" class="run-status"></span>
+      </div>
+
+      <h3>実行結果</h3>
+      <!-- エラーが出たときはここに赤字で表示します -->
+      <div id="sql-error" class="sql-error" hidden></div>
+      <div id="sql-result" class="table-wrap">
+        <p class="note">まだ実行していません。「実行する」を押してください。</p>
+      </div>
+    </section>
+
+    <!-- ================= 3. 二択クイズ ================= -->
+    <section id="quiz-section">
+      <h2>3. 二択クイズ</h2>
+      <p>
+        チャットで学んだ内容の復習です。1問ずつ出題します。
+        これまでの正解数: <strong id="quiz-score">0 / 0</strong>
+        <button id="quiz-reset" type="button" class="small-button">スコアをリセット</button>
+      </p>
+
+      <div id="quiz-box">
+        <p id="quiz-progress" class="quiz-progress"></p>
+        <p id="quiz-question" class="quiz-question"></p>
+        <div id="quiz-choices" class="quiz-choices"></div>
+        <!-- 回答後にフィードバックと解説を表示します -->
+        <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+        <button id="quiz-next" type="button" hidden>次の問題へ</button>
+        <p id="quiz-done" class="quiz-done" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>IPA データベーススペシャリスト試験の学習用に作った個人用アプリです。</p>
+  </footer>
+
+  <!-- sql.js 本体を CDN から読み込む（SQLite をブラウザで動かすためのライブラリ） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+  <!-- このアプリ本体のスクリプト -->
+  <script src="js/app.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

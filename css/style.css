@@ -1,0 +1,247 @@
+/* ============================================================
+   DBスペシャリスト学習アプリのスタイル
+   フレームワークなしの素朴なCSSです。
+   スマホでも読めるよう、横幅いっぱいに広がらないようにしています。
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+  color: #222;
+  background: #f7f7f5;
+}
+
+header {
+  background: #2f4b7c;
+  color: #fff;
+  padding: 20px 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+header .subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+section {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  border-bottom: 2px solid #2f4b7c;
+  padding-bottom: 4px;
+}
+
+h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* ---------- テーブル ---------- */
+/* スマホで表がはみ出す場合は、表の枠の中で横スクロールできるようにする */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: #eef2f8;
+}
+
+/* 数値の列は右寄せにすると桁がそろって見やすい */
+td.num {
+  text-align: right;
+}
+
+/* ---------- SQLプレイグラウンド ---------- */
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.preset-buttons button,
+#run-button,
+#quiz-next {
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border: 1px solid #2f4b7c;
+  border-radius: 6px;
+  background: #fff;
+  color: #2f4b7c;
+  cursor: pointer;
+}
+
+.preset-buttons button:hover,
+#run-button:hover,
+#quiz-next:hover {
+  background: #eef2f8;
+}
+
+#run-button {
+  background: #2f4b7c;
+  color: #fff;
+  font-weight: bold;
+}
+
+#sql-input {
+  width: 100%;
+  font-family: "Menlo", "Consolas", monospace;
+  font-size: 0.92rem;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fbfbf8;
+}
+
+.run-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 4px;
+}
+
+.run-status {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* SQLエラーは赤字＋薄赤背景で、成功結果と見分けやすくする */
+.sql-error {
+  background: #fdeeee;
+  border: 1px solid #d66;
+  color: #a00;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- クイズ ---------- */
+.quiz-progress {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.quiz-question {
+  font-weight: bold;
+  white-space: pre-wrap; /* SQLコードを含む問題文の改行をそのまま表示する */
+}
+
+.quiz-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.quiz-choices button {
+  text-align: left;
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  white-space: pre-wrap;
+}
+
+/* 正解した選択肢は緑、不正解は赤で色付けする */
+.quiz-choices button.correct {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+
+.quiz-choices button.wrong {
+  border-color: #c62828;
+  background: #fdeeee;
+}
+
+.quiz-choices button:disabled {
+  cursor: default;
+  color: #222;
+}
+
+.quiz-feedback {
+  border-left: 4px solid #2f4b7c;
+  background: #f2f5fa;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+}
+
+.small-button {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  margin-left: 8px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888;
+  padding: 12px;
+}
+
+/* ---------- スマホ向けの微調整 ---------- */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.15rem;
+  }
+
+  section {
+    padding: 12px;
+  }
+
+  th, td {
+    padding: 5px 7px;
+    font-size: 0.85rem;
+  }
+}
